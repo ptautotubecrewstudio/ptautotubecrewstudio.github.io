@@ -37,15 +37,23 @@
   <style>
     .showreel-page .inner-hero { min-height: 650px; }
 
+    .showreel-page .inner-hero-layout {
+      grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr);
+      gap: clamp(32px,5vw,72px);
+      align-items: center;
+    }
+
+    .showreel-page .inner-hero-layout > div:first-child {
+      max-width: none;
+    }
+
     .showreel-page .showreel-main-panel {
+      width: 100%;
       min-width: 0;
+      max-width: none;
       padding: 20px;
       border: 1px solid rgba(255,255,255,.14);
       background: linear-gradient(145deg,#191919,#080808);
-    }
-
-    .showreel-page .showreel-main-panel .panel-topline {
-      margin-bottom: 15px;
     }
 
     .showreel-page .showreel-main-video {
@@ -62,6 +70,13 @@
       color: #888;
       font-size: 11px;
       line-height: 1.7;
+    }
+
+    .showreel-page .video-error-note {
+      margin: 10px 0 0;
+      color: #ff9aa4;
+      font-size: 12px;
+      line-height: 1.6;
     }
 
     .showreel-page .showreel-caption {
@@ -358,14 +373,9 @@
 
 
         <div
-          class="showreel-main-panel"
+          class="showreel-main-panel project-card"
           id="studio-showreel"
           aria-label="AUTOTUBE CREW STUDIO showreel player">
-
-          <div class="panel-topline">
-            <span>Studio Showreel</span>
-            <span>JAKARTA / INDONESIA</span>
-          </div>
 
           <video
             class="showreel-main-video project-video"
@@ -483,7 +493,7 @@
 
           <!-- Dark Fantasy -->
 
-          <article class="showreel-project-card">
+          <article class="showreel-project-card project-card">
 
             <div class="showreel-project-media">
 
@@ -526,7 +536,7 @@
 
           <!-- King of Forest and Mountain -->
 
-          <article class="showreel-project-card">
+          <article class="showreel-project-card project-card">
 
             <div class="showreel-project-media">
 
@@ -569,7 +579,7 @@
 
           <!-- Destroy Earth -->
 
-          <article class="showreel-project-card">
+          <article class="showreel-project-card project-card">
 
             <div class="showreel-project-media">
 
@@ -612,7 +622,7 @@
 
           <!-- Matrix City -->
 
-          <article class="showreel-project-card">
+          <article class="showreel-project-card project-card">
 
             <div class="showreel-project-media">
 
@@ -625,7 +635,7 @@
                 aria-label="The Matrix City digital environment video">
 
                 <source
-                  src="assets/videos/homepage/matrixcity/matrixcity-optimized.mp4"
+                  src="assets/videos/homepage/matrixcity/matrixcity.mp4.MOV"
                   type="video/quicktime">
 
                 Your browser does not support HTML5 video.
@@ -655,7 +665,7 @@
 
           <!-- Sniper Cinematic -->
 
-          <article class="showreel-project-card">
+          <article class="showreel-project-card project-card">
 
             <div class="showreel-project-media">
 
@@ -698,7 +708,7 @@
 
           <!-- Car Chase -->
 
-          <article class="showreel-project-card">
+          <article class="showreel-project-card project-card">
 
             <div class="showreel-project-media">
 
