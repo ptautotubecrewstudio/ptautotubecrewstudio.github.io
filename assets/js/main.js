@@ -85,11 +85,14 @@
 
   const NAV_STYLES = `
     header:has(nav.acs-site-nav) {
-      position: sticky !important;
-      top: 0 !important;
+      position: relative !important;
+      top: auto !important;
       z-index: 1500 !important;
       border: 0 !important;
       box-shadow: none !important;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
     }
 
     header nav.acs-site-nav {
