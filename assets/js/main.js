@@ -1,8 +1,7 @@
-
 /* =========================================================
    AUTOTUBE CREW STUDIO
-   GLOBAL SITE NAVIGATION + MEDIA CONTROLS
-   All sitemap pages use the same navigation.
+   GLOBAL SITE NAVIGATION AND MEDIA CONTROLS
+   Shared navigation for the existing root pages
    ========================================================= */
 
 (() => {
@@ -61,7 +60,7 @@
       id: "resources",
       label: "Resources",
       items: [
-        ["blog.html", "Journal / Blog"],
+        ["blog.html", "Journal and Blog"],
         ["blog-post.html", "Blog Post"],
         ["news.html", "News"],
         ["events.html", "Events"],
@@ -71,7 +70,7 @@
         ["media-kit.html", "Media Kit"],
         ["press-kit.html", "Press Kit"],
         ["privacy-policy.html", "Privacy Policy"],
-        ["terms-and-conditions.html", "Terms & Conditions"]
+        ["terms-and-conditions.html", "Terms and Conditions"]
       ]
     },
     {
@@ -89,6 +88,8 @@
       position: sticky !important;
       top: 0 !important;
       z-index: 1500 !important;
+      border: 0 !important;
+      box-shadow: none !important;
     }
 
     header nav.acs-site-nav {
@@ -102,6 +103,8 @@
       min-width: 0 !important;
       margin: 0 !important;
       position: static !important;
+      border: 0 !important;
+      box-shadow: none !important;
     }
 
     header nav.acs-site-nav .acs-nav-home,
@@ -139,10 +142,8 @@
     }
 
     header nav.acs-site-nav .acs-nav-group > summary::after {
-      content: "⌄";
-      margin-left: 6px;
-      color: #ff4658;
-      font-size: 13px;
+      display: none !important;
+      content: none !important;
     }
 
     header nav.acs-site-nav .acs-nav-home:hover,
@@ -176,9 +177,11 @@
       padding: 12px;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 5px;
-      background: #080808;
-      border: 1px solid rgba(229,9,32,.8);
-      box-shadow: 0 18px 45px rgba(0,0,0,.65);
+      background: rgba(8,8,8,.98);
+      border: 1px solid rgba(229,9,32,.45);
+      box-shadow: 0 18px 45px rgba(0,0,0,.55);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
 
     header nav.acs-site-nav .acs-nav-group[data-nav-group="resources"] .acs-dropdown-panel {
@@ -251,10 +254,9 @@
         align-items: stretch !important;
         justify-content: flex-start !important;
         gap: 3px !important;
-        background: #080808 !important;
-        border-top: 1px solid rgba(229,9,32,.6) !important;
-        border-bottom: 1px solid rgba(229,9,32,.5) !important;
-        box-shadow: 0 16px 35px rgba(0,0,0,.55) !important;
+        background: rgba(8,8,8,.98) !important;
+        border: 0 !important;
+        box-shadow: 0 16px 35px rgba(0,0,0,.45) !important;
       }
 
       header nav.acs-site-nav.active,
@@ -269,7 +271,7 @@
         width: 100% !important;
         min-height: 46px !important;
         padding: 10px 12px !important;
-        border-bottom: 1px solid rgba(255,255,255,.1) !important;
+        border: 0 !important;
         font-size: 11px !important;
       }
 
@@ -284,6 +286,8 @@
         margin: 5px 0 12px !important;
         padding: 9px !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        border: 0 !important;
+        border-left: 2px solid #e50920 !important;
         box-shadow: none !important;
       }
 
@@ -299,15 +303,17 @@
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
-        min-width: 46px !important;
+        min-width: 70px !important;
         min-height: 42px !important;
         padding: 0 12px !important;
         border: 1px solid #e50920 !important;
         background: transparent !important;
         color: #ffffff !important;
         font-family: inherit !important;
-        font-size: 12px !important;
+        font-size: 10px !important;
         font-weight: 800 !important;
+        letter-spacing: 1px !important;
+        text-transform: uppercase !important;
         cursor: pointer !important;
       }
     }
@@ -344,37 +350,22 @@
     const groupsHTML = NAV_GROUPS.map((group) => {
       const linksHTML = group.items.map(([url, label]) => {
         const isCurrent = url === currentPage;
-        return `
-          <a href="${url}" ${isCurrent ? 'aria-current="page"' : ""}>
-            ${label}
-          </a>
-        `;
+        return `<a href="${url}" ${isCurrent ? 'aria-current="page"' : ""}>${label}</a>`;
       }).join("");
 
       const hasCurrent = group.items.some(([url]) => url === currentPage);
-      const contactClass = group.id === "contact"
-        ? " acs-nav-group-contact"
-        : "";
+      const contactClass = group.id === "contact" ? " acs-nav-group-contact" : "";
 
       return `
-        <details
-          class="acs-nav-group${contactClass}${hasCurrent ? " has-current" : ""}"
-          data-nav-group="${group.id}">
+        <details class="acs-nav-group${contactClass}${hasCurrent ? " has-current" : ""}" data-nav-group="${group.id}">
           <summary>${group.label}</summary>
-          <div class="acs-dropdown-panel">
-            ${linksHTML}
-          </div>
+          <div class="acs-dropdown-panel">${linksHTML}</div>
         </details>
       `;
     }).join("");
 
     return `
-      <a
-        class="acs-nav-home"
-        href="index.html"
-        ${currentPage === "index.html" ? 'aria-current="page"' : ""}>
-        Home
-      </a>
+      <a class="acs-nav-home" href="index.html" ${currentPage === "index.html" ? 'aria-current="page"' : ""}>Home</a>
       ${groupsHTML}
     `;
   }
@@ -383,36 +374,19 @@
     injectNavigationStyles();
 
     document.querySelectorAll("header").forEach((header, index) => {
-      const navigation = header.querySelector(
-        "nav.navigation, nav.terms-nav, nav.test-nav"
-      );
-
-      const toggle = header.querySelector(
-        ".menu-toggle, .terms-menu-toggle, .test-menu-toggle"
-      );
-
+      const navigation = header.querySelector("nav.navigation, nav.terms-nav, nav.test-nav");
+      const toggle = header.querySelector(".menu-toggle, .terms-menu-toggle, .test-menu-toggle");
       if (!navigation) return;
 
       navigation.classList.add("navigation", "acs-site-nav");
-
-      if (!navigation.id) {
-        navigation.id = `acs-primary-navigation-${index + 1}`;
-      }
-
+      if (!navigation.id) navigation.id = `acs-primary-navigation-${index + 1}`;
       navigation.setAttribute("aria-label", "Main navigation");
 
-      const currentPage =
-        window.location.pathname.split("/").filter(Boolean).pop()
-        || "index.html";
-
+      const currentPage = window.location.pathname.split("/").filter(Boolean).pop() || "index.html";
       navigation.innerHTML = buildNavigationMarkup(currentPage);
 
       const isLegacyToggle = Boolean(
-        toggle &&
-        (
-          toggle.classList.contains("terms-menu-toggle") ||
-          toggle.classList.contains("test-menu-toggle")
-        )
+        toggle && (toggle.classList.contains("terms-menu-toggle") || toggle.classList.contains("test-menu-toggle"))
       );
 
       const closeSubmenus = () => {
@@ -421,114 +395,82 @@
         });
       };
 
-      const updateToggleIcon = () => {
+      const updateToggle = (isOpen) => {
         if (!toggle) return;
-
-        const expanded = toggle.getAttribute("aria-expanded") === "true";
-        const icon = toggle.querySelector("span");
-
-        if (icon) {
-          icon.textContent = expanded ? "✕" : "☰";
+        const label = toggle.querySelector("span");
+        const text = isOpen ? "Close" : "Menu";
+        if (label) {
+          label.textContent = text;
         } else {
-          toggle.textContent = expanded ? "✕" : "☰";
+          toggle.textContent = text;
         }
+        toggle.setAttribute("aria-controls", navigation.id);
+        toggle.setAttribute("aria-expanded", String(isOpen));
+        toggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
       };
 
       const setMenuState = (isOpen) => {
         navigation.classList.toggle("active", isOpen);
-
         if (!isOpen) {
           navigation.classList.remove("is-open");
           closeSubmenus();
         }
-
-        if (toggle) {
-          toggle.setAttribute("aria-controls", navigation.id);
-          toggle.setAttribute("aria-expanded", String(isOpen));
-          toggle.setAttribute(
-            "aria-label",
-            isOpen ? "Close navigation" : "Open navigation"
-          );
-          updateToggleIcon();
-        }
+        updateToggle(isOpen);
       };
 
       setMenuState(false);
 
       if (toggle && !isLegacyToggle) {
         toggle.addEventListener("click", () => {
-          const isOpen =
-            toggle.getAttribute("aria-expanded") === "true";
-
+          const isOpen = toggle.getAttribute("aria-expanded") === "true";
           setMenuState(!isOpen);
         });
       }
 
-      if (toggle && isLegacyToggle) {
-        toggle.addEventListener("click", updateToggleIcon);
-      }
-
       navigation.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          setMenuState(false);
-        });
+        link.addEventListener("click", () => setMenuState(false));
       });
 
       document.addEventListener("click", (event) => {
-        if (!navigation.contains(event.target)) {
+        if (!navigation.contains(event.target) && (!toggle || !toggle.contains(event.target))) {
           closeSubmenus();
         }
       });
 
       document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
-          closeSubmenus();
-          setMenuState(false);
-        }
+        if (event.key === "Escape") setMenuState(false);
       });
 
       window.addEventListener("resize", () => {
-        if (window.innerWidth > 1100) {
-          setMenuState(false);
-        }
+        if (window.innerWidth > 1100) setMenuState(false);
       }, { passive: true });
     });
   }
 
   function initProjectVideos() {
-    const projectVideos = Array.from(
-      document.querySelectorAll(".project-video")
-    );
-
+    const projectVideos = Array.from(document.querySelectorAll(".project-video"));
     if (!projectVideos.length) return;
 
     projectVideos.forEach((video) => {
       video.addEventListener("play", () => {
         projectVideos.forEach((otherVideo) => {
-          if (otherVideo !== video && !otherVideo.paused) {
-            otherVideo.pause();
-          }
+          if (otherVideo !== video && !otherVideo.paused) otherVideo.pause();
         });
       });
 
       video.addEventListener("error", () => {
         const card = video.closest(".project-card");
-
         if (!card || card.querySelector(".video-error-note")) return;
-
         const note = document.createElement("p");
         note.className = "video-error-note";
-        note.textContent =
-          "This video format may not be supported by your browser.";
+        note.textContent = "This video format may not be supported by your browser";
         note.setAttribute("role", "status");
         card.appendChild(note);
       });
     });
 
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        projectVideos.forEach((video) => video.pause());
-      }
+      if (document.hidden) projectVideos.forEach((video) => video.pause());
     });
   }
 
@@ -536,10 +478,7 @@
     const heroVideo = document.querySelector(".hero-video");
     if (!heroVideo) return;
 
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    );
-
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const stopForReducedMotion = () => {
       if (reduceMotion.matches) {
         heroVideo.pause();
@@ -548,7 +487,6 @@
     };
 
     stopForReducedMotion();
-
     if (typeof reduceMotion.addEventListener === "function") {
       reduceMotion.addEventListener("change", stopForReducedMotion);
     }
